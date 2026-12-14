@@ -1,3 +1,4 @@
+<html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -98,19 +99,14 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 .appbox{margin-top:24px;border:1px solid var(--rule);padding:clamp(8px,2vw,20px);background:rgba(0,0,0,.85)}
 .scene{width:100%;height:auto;display:block}
 .scene .nd{cursor:pointer;outline:none}
-.scene .nd .selection-frame{fill:none;stroke:transparent;stroke-width:1;vector-effect:non-scaling-stroke}
+.scene .nd .selection-frame{fill:none;stroke:transparent;stroke-width:1.25;vector-effect:non-scaling-stroke;transition:stroke .2s}
 .scene .nd.on .selection-frame{stroke:#aab0b7}
 .scene .nd:hover .selection-frame,.scene .nd:focus-visible .selection-frame{stroke:#fff}
 .scene .nd:focus-visible .selection-frame{stroke-width:2}
-.scene .ml{stroke:rgba(255,255,255,.24);stroke-width:1;stroke-dasharray:3 7}
+.scene .ml{stroke:rgba(255,255,255,.26);stroke-width:1;stroke-dasharray:3 7}
 .scene .gl{stroke:rgba(255,255,255,.34);stroke-width:1}
-.scene .sil{fill:#14171a;stroke:#8b929a;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;transition:fill .2s,stroke .2s}
-.scene .sil-detail{fill:none;stroke:rgba(255,255,255,.32);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
-.scene .sil-cut{fill:#050607;stroke:#8b929a;stroke-width:1.1;stroke-linejoin:round}
-.scene .nd.on .sil,.scene .nd:hover .sil,.scene .nd:focus-visible .sil{fill:#1e2328;stroke:#fff}
-.scene .nd.on .sil-detail,.scene .nd:hover .sil-detail,.scene .nd:focus-visible .sil-detail{stroke:rgba(255,255,255,.65)}
 .scene .node-dot{fill:#fff}
-.scene .node-ring{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1}
+.scene .node-ring{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1}
 .platform-list{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;padding:0}
 .platform-list button{padding:6px 9px;min-height:36px;background:transparent;border:1px solid var(--rule);color:var(--dim);font:400 .72rem/1.4 var(--mono);cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.16)}
 .platform-list button:hover,.platform-list button[aria-pressed="true"]{color:#fff;border-color:#fff}
@@ -134,7 +130,7 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
   <video class="hero-vid" autoplay loop muted playsinline preload="auto" aria-hidden="true"><source src="ime_vid_1.mp4" type="video/mp4"></video>
   <div class="mono">Sheet 01 / Overview</div>
   <h1 style="margin-top:1rem">Thermal supremacy at the edge.</h1>
-  <p class="lede">MONAD EDGE LLC develops the MONAD-IME (Isothermal Mesh Executive), A Deterministic Layer 1.5 eBPF-XDP kernel control plane for multi-node thermal load balancing across passively cooled edge compute.</p>
+  <p class="lede">MONAD EDGE LLC develops the MONAD-IME (Isothermal Mesh Executive), a deterministic Layer 1.5 eBPF-XDP kernel control plane for multi-node thermal load balancing across passively cooled edge compute.</p>
   <div class="btns"><a class="btn s" href="#evidence">View evidence</a></div>
  </section>
   <section class="blk" id="bottleneck"><div class="mono">Sheet 02 / Bottleneck</div><h2>Heat is the constraint the network stack cannot see.</h2>
@@ -155,197 +151,88 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
   <h2 id="applications-title">One thermal problem, many platforms.</h2>
   <div class="appbox">
     <svg class="scene" viewBox="0 0 1000 540" role="group" aria-label="Illustrative silhouettes of eight platform classes around a dismounted communications operator">
+      <defs>
+        <!-- Key out white background from monad-platform-silhouettes_3.webp so shaded 3D models blend onto #000 -->
+        <filter id="knockout-white" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            1 0 0 0 0
+            0 1 0 0 0
+            0 0 1 0 0
+           -2.2 -2.2 -2.2 0 6.45"/>
+        </filter>
+        <!-- Lift dark charcoal tones slightly so internal chassis contours remain legible on #000 -->
+        <filter id="dark-grade" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1.22" intercept="0.06"/>
+            <feFuncG type="linear" slope="1.22" intercept="0.06"/>
+            <feFuncB type="linear" slope="1.22" intercept="0.06"/>
+          </feComponentTransfer>
+        </filter>
+        <mask id="silhouettes-mask">
+          <rect width="1000" height="540" fill="#000"/>
+          <image href="monad-platform-silhouettes_3.webp" x="0" y="0" width="1000" height="540" preserveAspectRatio="xMidYMid meet" filter="url(#knockout-white)"/>
+        </mask>
+      </defs>
+
+      <!-- Rendered 3D platform silhouettes from monad-platform-silhouettes_3.webp -->
+      <g pointer-events="none" mask="url(#silhouettes-mask)">
+        <image href="monad-platform-silhouettes_3.webp" x="0" y="0" width="1000" height="540" preserveAspectRatio="xMidYMid meet" filter="url(#dark-grade)"/>
+      </g>
+
+      <!-- Ground plane & dashed mesh telemetry links radiating from manpack antenna (552, 184) -->
       <g aria-hidden="true" pointer-events="none">
-        <path d="M22 500H978" class="gl" fill="none"/>
-        <path d="M559 208L190 125 M559 208L560 80 M559 208L840 150 M559 208L142 435 M559 208L310 442 M559 208L853 335 M559 208L715 415" class="ml" fill="none"/>
+        <path d="M22 498H978" class="gl" fill="none"/>
+        <path d="M552 184L190 122 M552 184L555 82 M552 184L838 148 M552 184L148 426 M552 184L312 438 M552 184L720 416 M552 184L852 365" class="ml" fill="none"/>
+        <circle cx="552" cy="184" r="3" class="node-dot"/>
+        <circle cx="552" cy="184" r="7" class="node-ring"/>
       </g>
 
-      <!-- 1. Dismounted soldier with manpack radio (x:386..617, y:159..508) -->
+      <!-- 1. Dismounted soldier with manpack radio -->
       <g class="nd hero" data-k="soldier" tabindex="0" role="button" aria-label="Dismounted soldier with radio">
-        <rect x="386" y="159" width="231" height="349" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Antenna & whip from manpack radio up to mesh origin (559,208) -->
-          <line x1="559" y1="292" x2="559" y2="208" class="sil" stroke-width="1.6"/>
-          <circle cx="559" cy="208" r="3" class="node-dot"/>
-          <circle cx="559" cy="208" r="7" class="node-ring"/>
-          <!-- Manpack radio & tactical pack on back (right side, operator facing left) -->
-          <path class="sil" d="M530 294h34c4 0 7 3 7 7v68c0 4-3 7-7 7h-34z"/>
-          <rect x="537" y="302" width="24" height="22" rx="2" class="sil-cut"/>
-          <line x1="537" y1="336" x2="564" y2="336" class="sil-detail"/>
-          <line x1="537" y1="352" x2="564" y2="352" class="sil-detail"/>
-          <!-- Main operator silhouette facing left, feet planted at y=500 -->
-          <path class="sil" d="M478 242c2-15 14-25 30-25 15 0 26 9 28 23l3 10-8 4c-1 9-6 16-13 19v11l16 8c6 3 9 9 9 16v68l-9 10 8 54 11 48h12v12h-34l-14-56-9-38-12 38-12 56h-34v-12h12l10-50 6-52-9-11v-56l-24 14-26-4c-4-1-6-5-4-9l3-4 22 2 22-16c4-6 11-10 18-11v-10c-7-3-12-10-13-18l-6-2z"/>
-          <!-- Helmet visor, NVG mount, plate carrier & carbine outline -->
-          <path class="sil-detail" d="M476 244h16l4 9h-18z"/>
-          <path class="sil-detail" d="M469 240h7v8h-7z"/>
-          <path class="sil-detail" d="M492 292h34v58h-34z"/>
-          <path class="sil-detail" d="M428 323h58l8 6h14v10h-22l-8-6h-50z"/>
-          <line x1="464" y1="333" x2="461" y2="348" class="sil-detail"/>
-        </g>
-        <path class="selection-frame" d="M387 189v-28h28 M588 161h28v28 M616 479v28h-28 M415 507h-28v-28"/>
+        <rect x="442" y="176" width="134" height="328" fill="transparent"/>
+        <path class="selection-frame" d="M443 197v-20h20 M555 177h20v20 M575 483v20h-20 M463 503h-20v-20"/>
       </g>
 
-      <!-- 2. Small unmanned aircraft / Quadcopter (x:86..295, y:55..195) -->
+      <!-- 2. Small unmanned aircraft / Quadcopter -->
       <g class="nd" data-k="quad" tabindex="0" role="button" aria-label="Small unmanned aircraft">
-        <rect x="86" y="55" width="209" height="140" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Rotor discs -->
-          <ellipse cx="122" cy="96" rx="28" ry="4.5" class="sil-detail"/>
-          <ellipse cx="258" cy="96" rx="28" ry="4.5" class="sil-detail"/>
-          <ellipse cx="144" cy="112" rx="22" ry="3.5" class="sil-detail"/>
-          <ellipse cx="236" cy="112" rx="22" ry="3.5" class="sil-detail"/>
-          <!-- Motor pods & arms -->
-          <path class="sil" d="M119 98h6v12h-6z M255 98h6v12h-6z M141 113h5v9h-5z M234 113h5v9h-5z"/>
-          <path class="sil" d="M122 108l42 14h52l42-14v6l-40 15h-56l-40-15z"/>
-          <!-- Central avionics airframe & payload gimbal -->
-          <path class="sil" d="M162 114h56l10 12-8 14h-60l-8-14z"/>
-          <rect x="176" y="140" width="28" height="15" rx="3" class="sil"/>
-          <circle cx="190" cy="148" r="4.5" class="sil-cut"/>
-          <!-- Landing skids -->
-          <path class="sil-detail" d="M166 140l-12 32h18 M214 140l12 32h-18 M146 172h88"/>
-        </g>
-        <path class="selection-frame" d="M87 75V56h20 M274 56h20v19 M294 174v20h-20 M107 194H87v-20"/>
+        <rect x="86" y="54" width="208" height="134" fill="transparent"/>
+        <path class="selection-frame" d="M87 75V55h20 M273 55h20v20 M293 167v20h-20 M107 187H87v-20"/>
       </g>
 
-      <!-- 3. Fixed-wing / Long-endurance UAV (x:440..679, y:14..143) -->
+      <!-- 3. Fixed-wing / Long-endurance UAV -->
       <g class="nd" data-k="uav" tabindex="0" role="button" aria-label="Fixed-wing unmanned aircraft">
-        <rect x="440" y="14" width="239" height="129" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- High-aspect-ratio wings, V-tail & blended fuselage -->
-          <path class="sil" d="M560 44c16 0 26 9 30 22l76 12v7l-76-4c-4 13-14 21-30 21s-26-8-30-21l-76 4v-7l76-12c4-13 14-22 30-22z"/>
-          <!-- V-tail stabilizers -->
-          <path class="sil" d="M542 52l-18-18h7l17 15 M578 52l18-18h-7l-17 15"/>
-          <!-- Nose sensor dome & dorsal satcom radome -->
-          <ellipse cx="560" cy="70" rx="16" ry="12" class="sil-detail"/>
-          <circle cx="560" cy="89" r="7" class="sil"/>
-          <circle cx="560" cy="89" r="3" class="sil-cut"/>
-          <line x1="485" y1="79" x2="530" y2="75" class="sil-detail"/>
-          <line x1="635" y1="79" x2="590" y2="75" class="sil-detail"/>
-        </g>
-        <path class="selection-frame" d="M441 35V15h20 M658 15h20v20 M678 122v20h-20 M461 142h-20v-20"/>
+        <rect x="444" y="18" width="232" height="128" fill="transparent"/>
+        <path class="selection-frame" d="M445 39V19h20 M655 19h20v20 M675 125v20h-20 M465 145h-20v-20"/>
       </g>
 
-      <!-- 4. Airborne platform / Tactical jet (x:725..955, y:77..224) -->
+      <!-- 4. Airborne platform / Tactical jet -->
       <g class="nd" data-k="jet" tabindex="0" role="button" aria-label="Airborne platform">
-        <rect x="725" y="77" width="230" height="147" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Twin canted vertical tails -->
-          <path class="sil" d="M884 142l18-36h11l-8 38 M896 144l22-30h9l-12 32"/>
-          <!-- Fuselage, nose radome, canopy & delta wing -->
-          <path class="sil" d="M744 166l44-11 22-11c12-5 26-5 36 0l14 7 58-4 14 7v11l-18 4 6 6h-18l-10-6-54 6-46 21h-14l22-21-56-3z"/>
-          <!-- Canopy & intake detail -->
-          <path class="sil-cut" d="M792 153c11-7 25-8 36-2l-8 6h-28z"/>
-          <path class="sil-detail" d="M824 164h44l-8 7h-36z"/>
-          <line x1="744" y1="166" x2="778" y2="165" class="sil-detail"/>
-        </g>
-        <path class="selection-frame" d="M726 98V78h20 M934 78h20v20 M954 203v20h-20 M746 223h-20v-20"/>
+        <rect x="728" y="72" width="222" height="148" fill="transparent"/>
+        <path class="selection-frame" d="M729 93V73h20 M929 73h20v20 M949 199v20h-20 M749 219h-20v-20"/>
       </g>
 
-      <!-- 5. Unmanned ground vehicle (x:55..230, y:365..509) -->
+      <!-- 5. Unmanned ground vehicle -->
       <g class="nd" data-k="ugv" tabindex="0" role="button" aria-label="Unmanned ground vehicle">
-        <rect x="55" y="365" width="175" height="144" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Comms whip & sensor mast -->
-          <line x1="184" y1="426" x2="184" y2="384" class="sil"/>
-          <circle cx="184" cy="384" r="2.2" class="node-dot"/>
-          <!-- EO/IR sensor turret -->
-          <rect x="114" y="404" width="28" height="22" rx="2" class="sil"/>
-          <circle cx="123" cy="415" r="4.5" class="sil-cut"/>
-          <rect x="132" y="411" width="6" height="8" class="sil-cut"/>
-          <!-- Armored UGV chassis -->
-          <path class="sil" d="M82 444l14-18h88l18 18v22H82z"/>
-          <line x1="104" y1="436" x2="176" y2="436" class="sil-detail"/>
-          <!-- Continuous track assembly resting on y=500 -->
-          <rect x="74" y="464" width="136" height="36" rx="18" class="sil"/>
-          <rect x="84" y="471" width="116" height="22" rx="11" class="sil-cut"/>
-          <circle cx="96" cy="482" r="7" class="sil"/>
-          <circle cx="122" cy="482" r="7" class="sil"/>
-          <circle cx="148" cy="482" r="7" class="sil"/>
-          <circle cx="174" cy="482" r="7" class="sil"/>
-        </g>
-        <path class="selection-frame" d="M56 386v-20h20 M209 366h20v20 M229 488v20h-20 M76 508H56v-20"/>
+        <rect x="72" y="366" width="152" height="138" fill="transparent"/>
+        <path class="selection-frame" d="M73 387v-20h20 M203 367h20v20 M223 483v20h-20 M93 503H73v-20"/>
       </g>
 
-      <!-- 6. Rugged edge node (x:238..381, y:381..509) -->
+      <!-- 6. Rugged edge node -->
       <g class="nd" data-k="edge" tabindex="0" role="button" aria-label="Rugged edge node">
-        <rect x="238" y="381" width="143" height="128" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Dual tactical stub antennas -->
-          <rect x="275" y="396" width="5" height="30" rx="1.5" class="sil"/>
-          <rect x="339" y="396" width="5" height="30" rx="1.5" class="sil"/>
-          <!-- Passively cooled finned chassis on rubber isolation feet (y=500) -->
-          <rect x="267" y="493" width="14" height="7" class="sil"/>
-          <rect x="338" y="493" width="14" height="7" class="sil"/>
-          <rect x="258" y="426" width="103" height="67" rx="3" class="sil"/>
-          <!-- Heatsink cooling fins & MIL-DTL circular connectors -->
-          <path class="sil-detail" d="M266 435h87 M266 442h87 M266 449h87 M266 456h87"/>
-          <rect x="266" y="465" width="87" height="20" rx="1" class="sil-cut"/>
-          <circle cx="279" cy="475" r="5" class="sil"/>
-          <circle cx="295" cy="475" r="5" class="sil"/>
-          <circle cx="311" cy="475" r="5" class="sil"/>
-          <rect x="326" y="471" width="20" height="8" class="sil"/>
-        </g>
-        <path class="selection-frame" d="M239 402v-20h20 M360 382h20v20 M380 488v20h-20 M259 508h-20v-20"/>
+        <rect x="240" y="382" width="146" height="122" fill="transparent"/>
+        <path class="selection-frame" d="M241 403v-20h20 M365 383h20v20 M385 483v20h-20 M261 503h-20v-20"/>
       </g>
 
-      <!-- 7. Sensor mast / Array (x:797..910, y:301..509) -->
-      <g class="nd" data-k="mast" tabindex="0" role="button" aria-label="Sensor mast">
-        <rect x="797" y="301" width="113" height="208" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Top omni whip & sector/radar array -->
-          <line x1="853" y1="332" x2="853" y2="312" class="sil"/>
-          <circle cx="853" cy="312" r="2.2" class="node-dot"/>
-          <rect x="833" y="332" width="40" height="22" rx="2" class="sil"/>
-          <line x1="843" y1="332" x2="843" y2="354" class="sil-detail"/>
-          <line x1="863" y1="332" x2="863" y2="354" class="sil-detail"/>
-          <!-- Crossarm with EO/RF pods -->
-          <rect x="818" y="362" width="70" height="5" class="sil"/>
-          <rect x="815" y="356" width="11" height="17" rx="1.5" class="sil"/>
-          <rect x="880" y="356" width="11" height="17" rx="1.5" class="sil"/>
-          <!-- Telescoping mast column -->
-          <rect x="849" y="354" width="8" height="96" class="sil"/>
-          <!-- Base compute/power enclosure & tripod legs anchored at y=500 -->
-          <rect x="840" y="418" width="26" height="32" rx="2" class="sil"/>
-          <path class="sil" d="M849 450l-32 50h8l26-42 M857 450l32 50h-8l-26-42"/>
-          <line x1="853" y1="450" x2="853" y2="500" class="sil"/>
-          <line x1="827" y1="482" x2="879" y2="482" class="sil-detail"/>
-        </g>
-        <path class="selection-frame" d="M798 322v-20h20 M889 302h20v20 M909 488v20h-20 M818 508h-20v-20"/>
-      </g>
-
-      <!-- 8. High-density edge compute rack (x:641..789, y:340..509) -->
+      <!-- 7. High-density edge compute rack -->
       <g class="nd" data-k="rack" tabindex="0" role="button" aria-label="Edge compute rack">
-        <rect x="641" y="340" width="148" height="169" fill="transparent"/>
-        <g pointer-events="none">
-          <!-- Outer server cabinet resting on y=500 -->
-          <rect x="666" y="356" width="98" height="144" rx="2" class="sil"/>
-          <rect x="674" y="365" width="82" height="126" class="sil-cut"/>
-          <!-- 6 x 2U blade/compute chassis slots -->
-          <g class="sil">
-            <rect x="678" y="370" width="74" height="15" rx="1"/>
-            <rect x="678" y="390" width="74" height="15" rx="1"/>
-            <rect x="678" y="410" width="74" height="15" rx="1"/>
-            <rect x="678" y="430" width="74" height="15" rx="1"/>
-            <rect x="678" y="450" width="74" height="15" rx="1"/>
-            <rect x="678" y="470" width="74" height="15" rx="1"/>
-          </g>
-          <!-- Drive bays & status LEDs -->
-          <g class="sil-detail">
-            <line x1="696" y1="370" x2="696" y2="385"/><line x1="714" y1="370" x2="714" y2="385"/><line x1="732" y1="370" x2="732" y2="385"/>
-            <line x1="696" y1="390" x2="696" y2="405"/><line x1="714" y1="390" x2="714" y2="405"/><line x1="732" y1="390" x2="732" y2="405"/>
-            <line x1="696" y1="410" x2="696" y2="425"/><line x1="714" y1="410" x2="714" y2="425"/><line x1="732" y1="410" x2="732" y2="425"/>
-            <line x1="696" y1="430" x2="696" y2="445"/><line x1="714" y1="430" x2="714" y2="445"/><line x1="732" y1="430" x2="732" y2="445"/>
-            <line x1="696" y1="450" x2="696" y2="465"/><line x1="714" y1="450" x2="714" y2="465"/><line x1="732" y1="450" x2="732" y2="465"/>
-            <line x1="696" y1="470" x2="696" y2="485"/><line x1="714" y1="470" x2="714" y2="485"/><line x1="732" y1="470" x2="732" y2="485"/>
-          </g>
-          <circle cx="745" cy="377.5" r="1.5" class="node-dot"/>
-          <circle cx="745" cy="397.5" r="1.5" class="node-dot"/>
-          <circle cx="745" cy="417.5" r="1.5" class="node-dot"/>
-          <circle cx="745" cy="437.5" r="1.5" class="node-dot"/>
-          <circle cx="745" cy="457.5" r="1.5" class="node-dot"/>
-          <circle cx="745" cy="477.5" r="1.5" class="node-dot"/>
-        </g>
-        <path class="selection-frame" d="M642 361v-20h20 M768 341h20v20 M788 488v20h-20 M662 508h-20v-20"/>
+        <rect x="668" y="346" width="106" height="158" fill="transparent"/>
+        <path class="selection-frame" d="M669 367v-20h20 M753 347h20v20 M773 483v20h-20 M689 503h-20v-20"/>
+      </g>
+
+      <!-- 8. Sensor mast / Array -->
+      <g class="nd" data-k="mast" tabindex="0" role="button" aria-label="Sensor mast">
+        <rect x="798" y="310" width="108" height="194" fill="transparent"/>
+        <path class="selection-frame" d="M799 331v-20h20 M885 311h20v20 M905 483v20h-20 M819 503h-20v-20"/>
       </g>
     </svg>
     <div class="platform-list" role="group" aria-label="Select a platform">
