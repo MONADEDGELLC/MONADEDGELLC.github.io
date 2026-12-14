@@ -152,87 +152,73 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
   <div class="appbox">
     <svg class="scene" viewBox="0 0 1000 540" role="group" aria-label="Illustrative silhouettes of eight platform classes around a dismounted communications operator">
       <defs>
-        <!-- Key out white background from monad-platform-silhouettes_3.webp so shaded 3D models blend onto #000 -->
-        <filter id="knockout-white" color-interpolation-filters="sRGB">
-          <feColorMatrix type="matrix" values="
-            1 0 0 0 0
-            0 1 0 0 0
-            0 0 1 0 0
-           -2.2 -2.2 -2.2 0 6.45"/>
-        </filter>
         <!-- Lift dark charcoal tones slightly so internal chassis contours remain legible on #000 -->
         <filter id="dark-grade" color-interpolation-filters="sRGB">
           <feComponentTransfer>
-            <feFuncR type="linear" slope="1.22" intercept="0.06"/>
-            <feFuncG type="linear" slope="1.22" intercept="0.06"/>
-            <feFuncB type="linear" slope="1.22" intercept="0.06"/>
+            <feFuncR type="linear" slope="1.25" intercept="0.06"/>
+            <feFuncG type="linear" slope="1.25" intercept="0.06"/>
+            <feFuncB type="linear" slope="1.25" intercept="0.06"/>
           </feComponentTransfer>
         </filter>
-        <mask id="silhouettes-mask">
-          <rect width="1000" height="540" fill="#000"/>
-          <image href="monad-platform-silhouettes_3.webp" x="0" y="0" width="1000" height="540" preserveAspectRatio="xMidYMid meet" filter="url(#knockout-white)"/>
-        </mask>
       </defs>
 
-      <!-- Rendered 3D platform silhouettes from monad-platform-silhouettes_3.webp -->
-      <g pointer-events="none" mask="url(#silhouettes-mask)">
-        <image href="monad-platform-silhouettes_3.webp" x="0" y="0" width="1000" height="540" preserveAspectRatio="xMidYMid meet" filter="url(#dark-grade)"/>
-      </g>
+      <!-- Transparent-background RGBA platform artwork (1600x864 -> 1000x540 exact 1.6x ratio) -->
+      <image href="monad-platform-silhouettes.webp" x="0" y="0" width="1000" height="540" preserveAspectRatio="xMidYMid meet" filter="url(#dark-grade)" pointer-events="none"/>
 
-      <!-- Ground plane & dashed mesh telemetry links radiating from manpack antenna (552, 184) -->
+      <!-- Ground plane & dashed mesh telemetry links radiating from manpack antenna tip (551, 179) -->
       <g aria-hidden="true" pointer-events="none">
-        <path d="M22 498H978" class="gl" fill="none"/>
-        <path d="M552 184L190 122 M552 184L555 82 M552 184L838 148 M552 184L148 426 M552 184L312 438 M552 184L720 416 M552 184L852 365" class="ml" fill="none"/>
-        <circle cx="552" cy="184" r="3" class="node-dot"/>
-        <circle cx="552" cy="184" r="7" class="node-ring"/>
+        <path d="M22 499H978" class="gl" fill="none"/>
+        <path d="M551 179L190 122 M551 179L560 78 M551 179L840 146 M551 179L147 438 M551 179L310 451 M551 179L717 425 M551 179L851 406" class="ml" fill="none"/>
+        <circle cx="551" cy="179" r="3" class="node-dot"/>
+        <circle cx="551" cy="179" r="7" class="node-ring"/>
       </g>
 
-      <!-- 1. Dismounted soldier with manpack radio -->
+      <!-- 1. Dismounted soldier with manpack radio (SVG box: 459, 179, 101x319) -->
       <g class="nd hero" data-k="soldier" tabindex="0" role="button" aria-label="Dismounted soldier with radio">
-        <rect x="442" y="176" width="134" height="328" fill="transparent"/>
-        <path class="selection-frame" d="M443 197v-20h20 M555 177h20v20 M575 483v20h-20 M463 503h-20v-20"/>
+        <rect x="447" y="171" width="125" height="333" fill="transparent"/>
+        <path class="selection-frame" d="M448 192v-20h20 M551 172h20v20 M571 483v20h-20 M468 503h-20v-20"/>
       </g>
 
-      <!-- 2. Small unmanned aircraft / Quadcopter -->
+      <!-- 2. Small unmanned aircraft / Quadcopter (SVG box: 96, 68, 189x108) -->
       <g class="nd" data-k="quad" tabindex="0" role="button" aria-label="Small unmanned aircraft">
-        <rect x="86" y="54" width="208" height="134" fill="transparent"/>
-        <path class="selection-frame" d="M87 75V55h20 M273 55h20v20 M293 167v20h-20 M107 187H87v-20"/>
+        <rect x="86" y="58" width="209" height="128" fill="transparent"/>
+        <path class="selection-frame" d="M87 79V59h20 M274 59h20v20 M294 165v20h-20 M107 185H87v-20"/>
       </g>
 
-      <!-- 3. Fixed-wing / Long-endurance UAV -->
+      <!-- 3. Fixed-wing / Long-endurance UAV (SVG box: 456, 24, 208x108) -->
       <g class="nd" data-k="uav" tabindex="0" role="button" aria-label="Fixed-wing unmanned aircraft">
-        <rect x="444" y="18" width="232" height="128" fill="transparent"/>
-        <path class="selection-frame" d="M445 39V19h20 M655 19h20v20 M675 125v20h-20 M465 145h-20v-20"/>
+        <rect x="446" y="14" width="228" height="128" fill="transparent"/>
+        <path class="selection-frame" d="M447 35V15h20 M653 15h20v20 M673 121v20h-20 M467 141h-20v-20"/>
       </g>
 
-      <!-- 4. Airborne platform / Tactical jet -->
+      <!-- 4. Airborne platform / Tactical jet (SVG box: 742, 82, 196x128) -->
       <g class="nd" data-k="jet" tabindex="0" role="button" aria-label="Airborne platform">
-        <rect x="728" y="72" width="222" height="148" fill="transparent"/>
-        <path class="selection-frame" d="M729 93V73h20 M929 73h20v20 M949 199v20h-20 M749 219h-20v-20"/>
+        <rect x="732" y="72" width="216" height="148" fill="transparent"/>
+        <path class="selection-frame" d="M733 93V73h20 M927 73h20v20 M947 199v20h-20 M753 219h-20v-20"/>
       </g>
 
-      <!-- 5. Unmanned ground vehicle -->
+      <!-- 5. Unmanned ground vehicle (SVG box: 83, 379, 128x119) -->
       <g class="nd" data-k="ugv" tabindex="0" role="button" aria-label="Unmanned ground vehicle">
-        <rect x="72" y="366" width="152" height="138" fill="transparent"/>
-        <path class="selection-frame" d="M73 387v-20h20 M203 367h20v20 M223 483v20h-20 M93 503H73v-20"/>
+        <rect x="73" y="369" width="148" height="135" fill="transparent"/>
+        <path class="selection-frame" d="M74 390v-20h20 M200 370h20v20 M220 483v20h-20 M94 503H74v-20"/>
       </g>
 
-      <!-- 6. Rugged edge node -->
+      <!-- 6. Rugged edge node (SVG box: 246, 404, 129x95) -->
       <g class="nd" data-k="edge" tabindex="0" role="button" aria-label="Rugged edge node">
-        <rect x="240" y="382" width="146" height="122" fill="transparent"/>
-        <path class="selection-frame" d="M241 403v-20h20 M365 383h20v20 M385 483v20h-20 M261 503h-20v-20"/>
+        <rect x="236" y="394" width="149" height="110" fill="transparent"/>
+        <path class="selection-frame" d="M237 415v-20h20 M364 395h20v20 M384 483v20h-20 M257 503h-20v-20"/>
       </g>
 
-      <!-- 7. High-density edge compute rack -->
+      <!-- 7. High-density edge compute rack (SVG box: 679, 351, 76x149) -->
       <g class="nd" data-k="rack" tabindex="0" role="button" aria-label="Edge compute rack">
-        <rect x="668" y="346" width="106" height="158" fill="transparent"/>
-        <path class="selection-frame" d="M669 367v-20h20 M753 347h20v20 M773 483v20h-20 M689 503h-20v-20"/>
+        <rect x="669" y="341" width="96" height="163" fill="transparent"/>
+        <path class="selection-frame" d="M670 362v-20h20 M744 342h20v20 M764 483v20h-20 M690 503h-20v-20"/>
       </g>
 
-      <!-- 8. Sensor mast / Array -->
+      <!-- 8. Sensor mast / Array (SVG box: 809, 314, 85x184) -->
       <g class="nd" data-k="mast" tabindex="0" role="button" aria-label="Sensor mast">
-        <rect x="798" y="310" width="108" height="194" fill="transparent"/>
-        <path class="selection-frame" d="M799 331v-20h20 M885 311h20v20 M905 483v20h-20 M819 503h-20v-20"/>
+        <rect x="799" y="304" width="105" height="200" fill="transparent"/>
+        <path class="selection-frame" d="M800 325v-20h20 M883 305h20v20 M903 483v20h-20 M820 503h-20v-20"/>
       </g>
     </svg>
     <div class="platform-list" role="group" aria-label="Select a platform">
