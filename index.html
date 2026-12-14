@@ -97,7 +97,9 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 /* Sheet 06 / Applications */
 .app-overline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}
 .appbox{margin-top:24px;border:1px solid var(--rule);padding:clamp(8px,2vw,20px);background:rgba(0,0,0,.85)}
-.scene{width:100%;height:auto;display:block}
+.stage{position:relative;width:100%;aspect-ratio:1000/540}
+.stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1.25) contrast(1.08);pointer-events:none;user-select:none}
+.stage .scene{position:relative;z-index:1;width:100%;height:100%;display:block}
 .scene .nd{cursor:pointer;outline:none}
 .scene .nd .selection-frame{fill:none;stroke:transparent;stroke-width:1.25;vector-effect:non-scaling-stroke;transition:stroke .2s}
 .scene .nd.on .selection-frame{stroke:#aab0b7}
@@ -150,77 +152,66 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
   <div class="mono app-overline"><span>Sheet 06 / Applications</span><span>Target platform classes</span></div>
   <h2 id="applications-title">One thermal problem, many platforms.</h2>
   <div class="appbox">
-    <svg class="scene" viewBox="0 0 1000 540" role="group" aria-label="Illustrative silhouettes of eight platform classes around a dismounted communications operator">
-      <defs>
-        <!-- Lift dark charcoal tones slightly so internal chassis contours remain legible on #000 -->
-        <filter id="dark-grade" color-interpolation-filters="sRGB">
-          <feComponentTransfer>
-            <feFuncR type="linear" slope="1.25" intercept="0.06"/>
-            <feFuncG type="linear" slope="1.25" intercept="0.06"/>
-            <feFuncB type="linear" slope="1.25" intercept="0.06"/>
-          </feComponentTransfer>
-        </filter>
-      </defs>
+    <div class="stage">
+      <img class="stage-img" src="monad-platform-silhouettes.webp" alt="">
+      <svg class="scene" viewBox="0 0 1000 540" role="group" aria-label="Illustrative silhouettes of eight platform classes around a dismounted communications operator">
+        <!-- Ground plane & dashed mesh telemetry links radiating from manpack antenna tip (551, 179) -->
+        <g aria-hidden="true" pointer-events="none">
+          <path d="M22 499H978" class="gl" fill="none"/>
+          <path d="M551 179L190 122 M551 179L560 78 M551 179L840 146 M551 179L147 438 M551 179L310 451 M551 179L717 425 M551 179L851 406" class="ml" fill="none"/>
+          <circle cx="551" cy="179" r="3" class="node-dot"/>
+          <circle cx="551" cy="179" r="7" class="node-ring"/>
+        </g>
 
-      <!-- Transparent-background RGBA platform artwork (1600x864 -> 1000x540 exact 1.6x ratio) -->
-      <image href="monad-platform-silhouettes.webp" x="0" y="0" width="1000" height="540" preserveAspectRatio="xMidYMid meet" filter="url(#dark-grade)" pointer-events="none"/>
+        <!-- 1. Dismounted soldier with manpack radio -->
+        <g class="nd hero" data-k="soldier" tabindex="0" role="button" aria-label="Dismounted soldier with radio">
+          <rect x="447" y="171" width="125" height="333" fill="transparent"/>
+          <path class="selection-frame" d="M448 192v-20h20 M551 172h20v20 M571 483v20h-20 M468 503h-20v-20"/>
+        </g>
 
-      <!-- Ground plane & dashed mesh telemetry links radiating from manpack antenna tip (551, 179) -->
-      <g aria-hidden="true" pointer-events="none">
-        <path d="M22 499H978" class="gl" fill="none"/>
-        <path d="M551 179L190 122 M551 179L560 78 M551 179L840 146 M551 179L147 438 M551 179L310 451 M551 179L717 425 M551 179L851 406" class="ml" fill="none"/>
-        <circle cx="551" cy="179" r="3" class="node-dot"/>
-        <circle cx="551" cy="179" r="7" class="node-ring"/>
-      </g>
+        <!-- 2. Small unmanned aircraft / Quadcopter -->
+        <g class="nd" data-k="quad" tabindex="0" role="button" aria-label="Small unmanned aircraft">
+          <rect x="86" y="58" width="209" height="128" fill="transparent"/>
+          <path class="selection-frame" d="M87 79V59h20 M274 59h20v20 M294 165v20h-20 M107 185H87v-20"/>
+        </g>
 
-      <!-- 1. Dismounted soldier with manpack radio (SVG box: 459, 179, 101x319) -->
-      <g class="nd hero" data-k="soldier" tabindex="0" role="button" aria-label="Dismounted soldier with radio">
-        <rect x="447" y="171" width="125" height="333" fill="transparent"/>
-        <path class="selection-frame" d="M448 192v-20h20 M551 172h20v20 M571 483v20h-20 M468 503h-20v-20"/>
-      </g>
+        <!-- 3. Fixed-wing / Long-endurance UAV -->
+        <g class="nd" data-k="uav" tabindex="0" role="button" aria-label="Fixed-wing unmanned aircraft">
+          <rect x="446" y="14" width="228" height="128" fill="transparent"/>
+          <path class="selection-frame" d="M447 35V15h20 M653 15h20v20 M673 121v20h-20 M467 141h-20v-20"/>
+        </g>
 
-      <!-- 2. Small unmanned aircraft / Quadcopter (SVG box: 96, 68, 189x108) -->
-      <g class="nd" data-k="quad" tabindex="0" role="button" aria-label="Small unmanned aircraft">
-        <rect x="86" y="58" width="209" height="128" fill="transparent"/>
-        <path class="selection-frame" d="M87 79V59h20 M274 59h20v20 M294 165v20h-20 M107 185H87v-20"/>
-      </g>
+        <!-- 4. Airborne platform / Tactical jet -->
+        <g class="nd" data-k="jet" tabindex="0" role="button" aria-label="Airborne platform">
+          <rect x="732" y="72" width="216" height="148" fill="transparent"/>
+          <path class="selection-frame" d="M733 93V73h20 M927 73h20v20 M947 199v20h-20 M753 219h-20v-20"/>
+        </g>
 
-      <!-- 3. Fixed-wing / Long-endurance UAV (SVG box: 456, 24, 208x108) -->
-      <g class="nd" data-k="uav" tabindex="0" role="button" aria-label="Fixed-wing unmanned aircraft">
-        <rect x="446" y="14" width="228" height="128" fill="transparent"/>
-        <path class="selection-frame" d="M447 35V15h20 M653 15h20v20 M673 121v20h-20 M467 141h-20v-20"/>
-      </g>
+        <!-- 5. Unmanned ground vehicle -->
+        <g class="nd" data-k="ugv" tabindex="0" role="button" aria-label="Unmanned ground vehicle">
+          <rect x="73" y="369" width="148" height="135" fill="transparent"/>
+          <path class="selection-frame" d="M74 390v-20h20 M200 370h20v20 M220 483v20h-20 M94 503H74v-20"/>
+        </g>
 
-      <!-- 4. Airborne platform / Tactical jet (SVG box: 742, 82, 196x128) -->
-      <g class="nd" data-k="jet" tabindex="0" role="button" aria-label="Airborne platform">
-        <rect x="732" y="72" width="216" height="148" fill="transparent"/>
-        <path class="selection-frame" d="M733 93V73h20 M927 73h20v20 M947 199v20h-20 M753 219h-20v-20"/>
-      </g>
+        <!-- 6. Rugged edge node -->
+        <g class="nd" data-k="edge" tabindex="0" role="button" aria-label="Rugged edge node">
+          <rect x="236" y="394" width="149" height="110" fill="transparent"/>
+          <path class="selection-frame" d="M237 415v-20h20 M364 395h20v20 M384 483v20h-20 M257 503h-20v-20"/>
+        </g>
 
-      <!-- 5. Unmanned ground vehicle (SVG box: 83, 379, 128x119) -->
-      <g class="nd" data-k="ugv" tabindex="0" role="button" aria-label="Unmanned ground vehicle">
-        <rect x="73" y="369" width="148" height="135" fill="transparent"/>
-        <path class="selection-frame" d="M74 390v-20h20 M200 370h20v20 M220 483v20h-20 M94 503H74v-20"/>
-      </g>
+        <!-- 7. High-density edge compute rack -->
+        <g class="nd" data-k="rack" tabindex="0" role="button" aria-label="Edge compute rack">
+          <rect x="669" y="341" width="96" height="163" fill="transparent"/>
+          <path class="selection-frame" d="M670 362v-20h20 M744 342h20v20 M764 483v20h-20 M690 503h-20v-20"/>
+        </g>
 
-      <!-- 6. Rugged edge node (SVG box: 246, 404, 129x95) -->
-      <g class="nd" data-k="edge" tabindex="0" role="button" aria-label="Rugged edge node">
-        <rect x="236" y="394" width="149" height="110" fill="transparent"/>
-        <path class="selection-frame" d="M237 415v-20h20 M364 395h20v20 M384 483v20h-20 M257 503h-20v-20"/>
-      </g>
-
-      <!-- 7. High-density edge compute rack (SVG box: 679, 351, 76x149) -->
-      <g class="nd" data-k="rack" tabindex="0" role="button" aria-label="Edge compute rack">
-        <rect x="669" y="341" width="96" height="163" fill="transparent"/>
-        <path class="selection-frame" d="M670 362v-20h20 M744 342h20v20 M764 483v20h-20 M690 503h-20v-20"/>
-      </g>
-
-      <!-- 8. Sensor mast / Array (SVG box: 809, 314, 85x184) -->
-      <g class="nd" data-k="mast" tabindex="0" role="button" aria-label="Sensor mast">
-        <rect x="799" y="304" width="105" height="200" fill="transparent"/>
-        <path class="selection-frame" d="M800 325v-20h20 M883 305h20v20 M903 483v20h-20 M820 503h-20v-20"/>
-      </g>
-    </svg>
+        <!-- 8. Sensor mast / Array -->
+        <g class="nd" data-k="mast" tabindex="0" role="button" aria-label="Sensor mast">
+          <rect x="799" y="304" width="105" height="200" fill="transparent"/>
+          <path class="selection-frame" d="M800 325v-20h20 M883 305h20v20 M903 483v20h-20 M820 503h-20v-20"/>
+        </g>
+      </svg>
+    </div>
     <div class="platform-list" role="group" aria-label="Select a platform">
       <button type="button" data-k="soldier">Dismounted</button><button type="button" data-k="quad">Quadcopter</button><button type="button" data-k="uav">Fixed-wing UAV</button><button type="button" data-k="jet">Airborne</button><button type="button" data-k="ugv">Ground vehicle</button><button type="button" data-k="edge">Rugged edge</button><button type="button" data-k="mast">Sensor array</button><button type="button" data-k="rack">Compute rack</button>
     </div>
