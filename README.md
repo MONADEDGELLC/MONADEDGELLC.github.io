@@ -1,21 +1,25 @@
 # MONAD EDGE LLC | Public Directory Node
 
-**SYS.STATUS:** ONLINE  
-**ENTITY:** MONAD EDGE LLC  
-**CAGE:** 243J6  
-**UEI:** YE9ZHNXRY2N8  
+```text
+SYS.STATUS : ONLINE
+ENTITY     : MONAD EDGE LLC
+ENDPOINT   : [https://monadedgellc.space](https://monadedgellc.space)
+LOCATION   : Shreveport, Louisiana
+CAGE       : 243J6
+UEI        : YE9ZHNXRY2N8
+STATUS     : SAM.gov Registered | Patent Pending
+Architecture Overview
+This repository serves strictly as the public-facing static dossier and routing endpoint for MONAD EDGE LLC, designed to deliver verified corporate, technical overview, and federal procurement information for the MONAD-IME (Isothermal Mesh Executive)—a deterministic Layer 1.5 eBPF-XDP kernel control plane for multi-node thermal load balancing across passively cooled edge compute.
 
----
+Security & Intellectual Property Notice
+This repository is a public edge artifact. No core proprietary source code, kernel control-plane implementations, mathematical formulations, damping weights, or hardware-in-the-loop (HITL) benchmark datasets concerning MONAD-IME are hosted on this network or within this repository.
 
-### ARCHITECTURE OVERVIEW
-This repository serves strictly as the public-facing digital artifact and routing endpoint for MONAD EDGE LLC. designed to deliver verified corporate and federal procurement data.
+All primary research, development repositories, and proprietary intellectual property are air-gapped and maintained on physically sovereign, encrypted hardware.
 
-### SECURITY & IP NOTICE
-**This is an edge node.** No core proprietary architecture, raw algorithmic data, or thermodynamic routing logic concerning the **Zero-Entropy Topology (Z.E.T.)** or the viability function is hosted on this network or within this repository. 
+Legal Disclaimer
+This repository, its code, and all accompanying visual and media assets are the exclusive property of MONAD EDGE LLC. The files herein are provided solely for rendering the public-facing technical dossier at monadedgellc.space. Unauthorized cloning, modification, redistribution, or commercial repurposing of these assets is strictly prohibited.
 
-All primary research and development IP is air-gapped and maintained on physically sovereign, encrypted hardware. 
+Contact
+Capability Statements & Technical Inquiries: ops@monadedgellc.space
 
-### LEGAL DISCLAIMER
-This repository and its visual assets are the exclusive property of MONAD EDGE LLC. The code herein is provided solely for rendering the public-facing corporate interface at [monadedgellc.github.io](https://monadedgellc.github.io/). Unauthorized cloning, modification, reproduction, or commercial repurposing of this digital asset is strictly prohibited. 
-
-Initiate Contact: [LinkedIn Network](https://www.linkedin.com/in/jesse-mccready-893b52245/)
+Corporate Profile: MONAD EDGE LLC on LinkedIn
