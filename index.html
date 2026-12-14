@@ -76,9 +76,9 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 .key{display:flex;gap:1.4rem;margin-top:.8rem}.key i{display:inline-block;width:11px;height:11px;margin-right:.45rem;vertical-align:-1px}
 .res{border-top:1px solid var(--rule)}.rs{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:.6rem;border-bottom:1px solid var(--rule);padding:.85rem 0;font-size:.9rem;color:#fff}.rs.h{padding:.7rem 0;color:var(--dim)}.rs .mono{font-size:.66rem}
 .art{position:fixed;top:0;right:0;width:68vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;filter:blur(.5px);background:url(imewallpaper.jpeg) right center/cover no-repeat;
- -webkit-mask-image:radial-gradient(ellipse 72% 80% at 72% 42%,#000 22%,transparent 76%),linear-gradient(to bottom,transparent 0,#000 16%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
- mask-image:radial-gradient(ellipse 72% 80% at 72% 42%,#000 22%,transparent 76%),linear-gradient(to bottom,transparent 0,#000 16%,#000 78%,transparent 100%);mask-composite:intersect}
-.art.show{opacity:.42}
+ -webkit-mask-image:radial-gradient(ellipse 68% 78% at 82% 45%,#000 18%,transparent 72%),linear-gradient(to bottom,transparent 0,#000 16%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:radial-gradient(ellipse 68% 78% at 82% 45%,#000 18%,transparent 72%),linear-gradient(to bottom,transparent 0,#000 16%,#000 78%,transparent 100%);mask-composite:intersect}
+.art.show{opacity:.38}
 .hero-vid{position:absolute;top:-5.5rem;right:calc(50% - 50vw);width:68vw;height:100vh;z-index:0;pointer-events:none;opacity:.22;object-fit:cover;object-position:right center;background:#000;
  -webkit-mask-image:radial-gradient(ellipse 68% 76% at 68% 45%,#000 24%,transparent 76%),linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
  mask-image:radial-gradient(ellipse 68% 76% at 68% 45%,#000 24%,transparent 76%),linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%);mask-composite:intersect}
@@ -92,7 +92,7 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 .tbi div{padding:.75rem 1rem;border-right:1px solid rgba(255,255,255,.95)}.tbi div:last-child{border-right:0}.tbi span{display:block;color:var(--dim);font:400 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.15rem}.tbi b{font-weight:400;color:#fff}
 .foot{max-width:1320px;margin:1.2rem auto 3rem;padding:0 3rem}
 @media(max-width:1000px){.rs{grid-template-columns:1fr 1fr 1fr}.obj{grid-template-columns:1fr}.blk,.pair{margin-top:5rem}.pair .blk{margin-top:0}.tn{display:none}.main{padding:2rem 1.4rem}.art,.hero-vid{width:100vw}.art.show{opacity:.2}.hero-vid{top:-2rem;right:-1.4rem;opacity:.14}.pair{grid-template-columns:1fr}.hd,.tb,.foot{padding-left:1.4rem;padding-right:1.4rem}.tbi{grid-template-columns:1fr 1fr}.tbi div{border-bottom:1px solid #fff}.hd{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-vid{display:none}.art{opacity:.42}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-vid{display:none}.art{opacity:.38}}
 
 /* Sheet 06 / Applications */
 .app-overline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}
@@ -129,11 +129,11 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 <div class="main">
 <div class="left">
  <section id="overview">
-  <video class="hero-vid" autoplay loop muted playsinline preload="auto" aria-hidden="true"><source src="ime_vid_1.mp4" type="video/mp4"></video>
+  <video class="hero-vid" autoplay loop muted playsinline preload="auto" poster="imewallpaper.jpeg" aria-hidden="true"><source src="ime_vid_1.mp4" type="video/mp4"></video>
   <div class="mono">Sheet 01 / Overview</div>
   <h1 style="margin-top:1rem">Thermal supremacy at the edge.</h1>
   <p class="lede">MONAD EDGE LLC develops the MONAD-IME (Isothermal Mesh Executive), a deterministic Layer 1.5 eBPF-XDP kernel control plane for multi-node thermal load balancing across passively cooled edge compute.</p>
-  <div class="btns"><a class="btn s" href="#evidence">View evidence</a></div>
+  <div class="btns"><a class="btn s" href="#contact">Request capability statement</a></div>
  </section>
   <section class="blk" id="bottleneck"><div class="mono">Sheet 02 / Bottleneck</div><h2>Heat is the constraint the network stack cannot see.</h2>
    <p class="b">The software that runs the network has no awareness of the physical heat state of the silicon beneath it. Hot nodes keep taking load until frequency scaling forces degradation, dropped packets, or hardware failure. In size-, weight-, and power-limited platforms, mechanical cooling is too heavy and draws too much power to close the gap.</p></section>
@@ -235,7 +235,7 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
   <div class="btns"><a class="btn s" href="mailto:ops@monadedgellc.space?subject=Capability%20statement%20request">ops@monadedgellc.space</a><a class="btn" href="https://www.linkedin.com/company/monad-edge-llc" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
 </div>
 </div>
-<div class="tb"><div class="tbi"><div><span>Company</span><b>MONAD EDGE LLC</b></div><div><span>Document</span><b>Technical dossier</b></div><div><span>Rev</span><b>A</b></div><div><span>Issued</span><b>2026-11</b></div><div><span>Location</span><b>Shreveport, LA</b></div></div></div>
+<div class="tb"><div class="tbi"><div><span>Company</span><b>MONAD EDGE LLC</b></div><div><span>Document</span><b>Technical dossier</b></div><div><span>Rev</span><b>A</b></div><div><span>Issued</span><b>2026-12</b></div><div><span>Location</span><b>Shreveport, LA</b></div></div></div>
 <p class="foot mono">&copy; <span id="yr">2026</span> MONAD EDGE LLC</p>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
