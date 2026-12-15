@@ -84,14 +84,22 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
  mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 78%,transparent 100%)}
 #overview{position:relative}
 #overview > *{position:relative;z-index:1}
-.main,.tb,.foot{position:relative;z-index:1}
+.main,.site-footer{position:relative;z-index:1}
 .left{max-width:min(960px,100%)}
-.tbi{background:rgba(0,0,0,.88)}
-.tb{max-width:1320px;margin:6rem auto 0;padding:0 3rem}
-.tbi{border:1px solid rgba(255,255,255,.95);display:grid;grid-template-columns:2fr 2fr 1fr 1fr 1fr;font:400 .8rem var(--sans)}
-.tbi div{padding:.75rem 1rem;border-right:1px solid rgba(255,255,255,.95)}.tbi div:last-child{border-right:0}.tbi span{display:block;color:var(--dim);font:400 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.15rem}.tbi b{font-weight:400;color:#fff}
-.foot{max-width:1320px;margin:1.2rem auto 3rem;padding:0 3rem}
-@media(max-width:1000px){.rs{grid-template-columns:1fr 1fr 1fr}.obj{grid-template-columns:1fr}.blk,.pair{margin-top:5rem}.pair .blk{margin-top:0}.tn{display:none}.main{padding:2rem 1.4rem}.art{width:100vw}.art.show{opacity:.2}.hero-vid{opacity:.14}.pair{grid-template-columns:1fr}.hd,.tb,.foot{padding-left:1.4rem;padding-right:1.4rem}.tbi{grid-template-columns:1fr 1fr}.tbi div{border-bottom:1px solid #fff}.hd{display:flex;justify-content:space-between}}
+
+/* Enterprise Footer */
+.site-footer{margin-top:8rem;background:#000;border-top:1px solid var(--rule)}
+.footer-inner{max-width:1320px;margin:auto;padding:4.5rem 3rem 3.5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3.5rem}
+.footer-brand .brand{margin-bottom:1.1rem}
+.footer-tagline{font-size:.93rem;line-height:1.75;color:var(--dim);max-width:42ch}
+.footer-ids{margin-top:1.4rem;font:400 .68rem/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.footer-col h4{font:400 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:1.1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.footer-col a{text-decoration:none;color:var(--dim);font-size:.9rem;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{max-width:1320px;margin:auto;padding:1.5rem 3rem 3rem;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem 2rem;font:400 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+@media(max-width:1000px){.rs{grid-template-columns:1fr 1fr 1fr}.obj{grid-template-columns:1fr}.blk,.pair{margin-top:5rem}.pair .blk{margin-top:0}.tn{display:none}.main{padding:2rem 1.4rem}.art{width:100vw}.art.show{opacity:.2}.hero-vid{opacity:.14}.pair{grid-template-columns:1fr}.hd{padding-left:1.4rem;padding-right:1.4rem;display:flex;justify-content:space-between}.site-footer{margin-top:5rem}.footer-inner{padding:3.5rem 1.4rem 2.5rem;grid-template-columns:1fr;gap:2.5rem}.footer-bottom{padding:1.4rem 1.4rem 2.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-vid{display:none}.art{opacity:.38}}
 
 /* Sheet 06 / Applications */
@@ -238,8 +246,37 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
  </section>
 </div>
 </div>
-<div class="tb"><div class="tbi"><div><span>Company</span><b>MONAD EDGE LLC</b></div><div><span>Document</span><b>Technical dossier</b></div><div><span>Rev</span><b>A</b></div><div><span>Issued</span><b>2026-12</b></div><div><span>Location</span><b>Shreveport, LA</b></div></div></div>
-<p class="foot mono">&copy; <span id="yr">2026</span> MONAD EDGE LLC</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#overview" aria-label="MONAD EDGE LLC home">Monad<br>Edge LLC</a>
+      <p class="footer-tagline">Deterministic Layer 1.5 thermal orchestration for passively cooled edge and high-density compute.</p>
+      <div class="footer-ids">CAGE 243J6 &middot; UEI YE9ZHNXRY2N8 &middot; Bossier City, LA</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#bottleneck">Bottleneck</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="mailto:ops@monadedgellc.space">ops@monadedgellc.space</a></li>
+        <li><a href="https://www.linkedin.com/company/monad-edge-llc" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:ops@monadedgellc.space?subject=Capability%20statement%20request">Request capability statement</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr">2026</span> MONAD EDGE LLC. All rights reserved.</span>
+    <span>MONAD-IME&trade; &middot; Patent pending &middot; United States</span>
+  </div>
+</footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){
