@@ -90,7 +90,9 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 /* Enterprise Footer */
 .site-footer{margin-top:8rem;background:#000;border-top:1px solid var(--rule)}
 .footer-inner{max-width:1320px;margin:auto;padding:4.5rem 3rem 3.5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3.5rem}
-.footer-brand .brand{margin-bottom:1.1rem}
+.footer-mark{display:inline-block;margin-bottom:1.25rem;opacity:.92;transition:opacity .2s}
+.footer-mark:hover{opacity:1}
+.footer-mark svg{display:block;height:42px;width:auto}
 .footer-tagline{font-size:.93rem;line-height:1.75;color:var(--dim);max-width:42ch}
 .footer-ids{margin-top:1.4rem;font:400 .68rem/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .footer-col h4{font:400 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:1.1rem}
@@ -249,7 +251,12 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="#overview" aria-label="MONAD EDGE LLC home">Monad<br>Edge LLC</a>
+      <a class="footer-mark" href="#overview" aria-label="MONAD EDGE LLC home">
+        <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 6 H105 C72 15 56 32 55 51 C54 32 38 15 5 6 Z" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M55 59 C56 78 72 95 105 104 H5 C38 95 54 78 55 59 Z" fill="#fff" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+      </a>
       <p class="footer-tagline">Deterministic Layer 1.5 thermal orchestration for passively cooled edge and high-density compute.</p>
       <div class="footer-ids">CAGE 243J6 &middot; UEI YE9ZHNXRY2N8 &middot; Bossier City, LA</div>
     </div>
