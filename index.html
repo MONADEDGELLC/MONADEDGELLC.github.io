@@ -132,7 +132,7 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 </head>
 <body>
 <div class="art" aria-hidden="true"></div>
-<video class="hero-vid" autoplay loop muted playsinline preload="auto" aria-hidden="true"><source src="ime_vid_1.mp4" type="video/mp4"></video>
+<video class="hero-vid" autoplay muted playsinline loop preload="auto" poster="imewallpaper.jpeg" aria-hidden="true"><source src="ime_vid_1.mp4" type="video/mp4"></video>
 <header><div class="hd">
  <a class="brand" href="#overview" aria-label="MONAD EDGE LLC home">Monad<br>Edge LLC</a>
  <nav class="tn" aria-label="Sections"><a href="#bottleneck">Bottleneck</a><a href="#approach">Approach</a><a href="#objectives">Objectives</a><a href="#applications">Applications</a><a href="#contact">Contact</a></nav>
@@ -149,9 +149,9 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
 <div class="left">
  <section id="overview">
   <h1 style="margin-top:1rem">Thermal supremacy at the edge.</h1>
-  <p class="lede">MONAD EDGE LLC develops the MONAD-IME (Isothermal Mesh Executive), a deterministic eBPF/XDP Layer 1.5 Linux kernel control plane for multi-node thermal load balancing across passively cooled edge compute.</p>
-  <p class="mono" style="margin-top:1.4rem">TRL 3 validated &middot; Kernel-space software &middot; Zero hardware modification</p>
+  <p class="lede">Software that balances heat across fanless compute nodes. Purpose-built hardware to follow.</p>
   <div class="btns"><a class="btn s" href="#contact">Request capability statement</a></div>
+  <p class="mono" style="margin-top:1.4rem">TRL 3 validated &middot; Patent pending &middot; Illustrative concept</p>
  </section>
  <section class="blk" id="bottleneck">
   <h2>Heat is the constraint the network stack cannot see.</h2>
@@ -159,7 +159,8 @@ svg.ch{width:100%;max-width:520px;height:auto;display:block;margin-top:1rem}.cl{
  </section>
  <section class="blk" id="approach">
   <h2>Shunt before it throttles.</h2>
-  <p class="b"><p class="b">MONAD-IME uses proprietary control and damping logic with bounded, deterministic overhead to balance thermal load across nodes—achieving a 15.7% reduction in thermal variance vs. default Linux scheduling in TRL 3 single-node HITL baseline testing, with multi-node mesh validation queued for Phase I.</p>
+  <p class="b">MONAD-IME (Isothermal Mesh Executive) is a deterministic eBPF/XDP Layer 1.5 Linux kernel control plane for multi-node thermal load balancing across passively cooled edge compute—requiring zero hardware modification in the software phase.</p>
+  <p class="b">Using proprietary control and damping logic with bounded, deterministic overhead, MONAD-IME achieved a 15.7% reduction in thermal variance vs. default Linux scheduling in TRL 3 single-node HITL baseline testing, with multi-node mesh validation queued for Phase I.</p>
   <p class="mono" style="margin-top:1.4rem">Bare-metal COTS Linux (x86_64, ARM64, RISC-V, AMD Adaptive SoCs) &middot; Patent pending</p>
  </section>
  <section class="blk" id="objectives">
