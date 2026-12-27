@@ -9,7 +9,7 @@ CAGE       : 243J6
 UEI        : YE9ZHNXRY2N8
 STATUS     : SAM.gov Registered | Patent Pending
 Architecture Overview
-This repository serves strictly as the public-facing static dossier and routing endpoint for MONAD EDGE LLC, designed to deliver verified corporate, technical overview, and federal procurement information for the MONAD-IME (Isothermal Mesh Executive)—a deterministic Layer 1.5 eBPF-XDP kernel control plane for multi-node thermal load balancing across passively cooled edge compute.
+This repository serves strictly as the public-facing static dossier and routing endpoint for MONAD EDGE LLC, designed to deliver verified corporate, technical overview, and federal procurement information for the MONAD-IME (Isothermal Mesh Executive)
 
 Security & Intellectual Property Notice
 This repository is a public edge artifact. No core proprietary source code, kernel control-plane implementations, mathematical formulations, damping weights, or hardware-in-the-loop (HITL) benchmark datasets concerning MONAD-IME are hosted on this network or within this repository.
